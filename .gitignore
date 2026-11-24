@@ -1,0 +1,47 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+
+# React
+node_modules/
+dist/
+.vite/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Model checkpoints and weights
+*.pth
+*.pt
+*.ckpt
+
+# Downloaded pretrained models
+backend/pretrained_models/
+
+# Training data
+dataset/
+*.tar
+*.tar.gz
+
+# Generated audio and codec files
+outputs/
+*.vai
+
+# Temporary files
+*.log
+*.tmp
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

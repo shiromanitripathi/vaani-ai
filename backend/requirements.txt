@@ -1,0 +1,30 @@
+
+# Vaani AI - Python Dependencies
+
+# Neural networks
+torch==2.15.0
+torchaudio==2.11.1
+
+# Audio processing
+numpy==2.5.5
+librosa==1.0.1
+soundfile==0.14.0
+scipy==1.18.1
+
+# Neural speech reconstruction
+speechbrain==1.1.2
+HyperPyYAML==1.2.3
+
+# FastAPI backend
+fastapi==0.163.1
+uvicorn==0.54.0
+python-multipart==0.0.34
+
+# Dataset preparation and model evaluation
+datasets==5.2.0
+scikit-learn==1.9.1
+pandas==3.1.1
+
+# Testing and utilities
+requests==2.34.2
+tqdm==4.70.1
