@@ -99,6 +99,55 @@ function wavFile(samples, rate) {
 // Main Application
 // ------------------------------------------
 
+
+// Smooth progress bar shown while the backend works.
+// The backend does not report progress, so this is an estimate: it eases
+// toward 92% while waiting and jumps to 100% when the answer arrives.
+function ProgressBar({ active, decoding }) {
+  const [pct, setPct] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const wasActive = useRef(false);
+
+  useEffect(() => {
+    if (active) {
+      wasActive.current = true;
+      setVisible(true);
+      setPct(4);
+      const id = setInterval(() => {
+        setPct((p) => p + (92 - p) * 0.035);
+      }, 120);
+      return () => clearInterval(id);
+    }
+    if (wasActive.current) {
+      wasActive.current = false;
+      setPct(100);
+      const t = setTimeout(() => { setVisible(false); setPct(0); }, 900);
+      return () => clearTimeout(t);
+    }
+  }, [active]);
+
+  if (!visible) return null;
+
+  const steps = decoding
+    ? ["Reading .vai file", "Unpacking latent", "Decoding spectrogram", "Rebuilding sound"]
+    : ["Reading audio", "Making spectrogram", "Compressing latent", "Rebuilding sound"];
+  const stage = pct >= 100 ? steps.length : Math.min(steps.length - 1, Math.floor(pct / 25));
+
+  return (
+    <div className="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow={Math.round(pct)}>
+      <div className="progress-track">
+        <div className={"progress-fill" + (pct >= 100 ? " done" : "")}
+             style={{ width: `${pct}%` }} />
+      </div>
+      <div className="progress-row">
+        <span>{pct >= 100 ? "Done" : steps[stage] + "…"}</span>
+        <strong>{Math.round(pct)}%</strong>
+      </div>
+    </div>
+  );
+}
+
 function CodecLab() {
   const [file, setFile] = useState(null);
   const [url, setUrl] = useState("");
@@ -717,6 +766,8 @@ function CodecLab() {
                   ? "Decode VAI file"
                   : "Compress and reconstruct"}
             </button>
+
+            <ProgressBar active={busy} decoding={decoding} />
 
             {/* Errors */}
 
