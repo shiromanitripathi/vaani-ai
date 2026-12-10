@@ -38,7 +38,7 @@ from model_2ch import SpeechAutoencoder2Ch
 PROJECT = Path("E:/VAANI-AI")
 
 CHECKPOINT = (
-    PROJECT / "backend/checkpoints/model_2ch_full/model.pth"
+    Path(__file__).resolve().parent / "checkpoints/model_2ch_full/model.pth"
 )
 
 OUTPUT = PROJECT / "outputs/codec_2ch_test"

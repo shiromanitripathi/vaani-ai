@@ -45,7 +45,7 @@ from model_3ch import SpeechAutoencoder3Ch
 PROJECT = Path(__file__).resolve().parent.parent
 
 CHECKPOINT = (
-    PROJECT / "backend/checkpoints/model_3ch_full/model.pth"
+    Path(__file__).resolve().parent / "checkpoints/model_3ch_full/model.pth"
 )
 
 OUTPUT = PROJECT / "outputs/codec_3ch_test"

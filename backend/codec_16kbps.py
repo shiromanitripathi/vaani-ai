@@ -42,7 +42,7 @@ from model_high_rate import HighRateAutoencoder
 PROJECT = Path("E:/VAANI-AI")
 
 CHECKPOINT = (
-    PROJECT / "backend/checkpoints/high_rate_full/model.pth"
+    Path(__file__).resolve().parent / "checkpoints/high_rate_full/model.pth"
 )
 
 OUTPUT = PROJECT / "outputs/high_rate_codec_test"

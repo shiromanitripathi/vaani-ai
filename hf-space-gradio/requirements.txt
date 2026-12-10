@@ -1,0 +1,11 @@
+# ZeroGPU only supports torch 2.8.0 - 2.13.0, so torch is pinned to 2.13.0.
+# (No CPU-only index here: ZeroGPU needs the standard CUDA build of torch.)
+torch==2.13.0
+torchaudio==2.13.0
+numpy==2.5.5
+librosa==1.0.1
+soundfile==0.14.0
+scipy==1.18.1
+speechbrain==1.1.2
+HyperPyYAML==1.2.3
+python-multipart

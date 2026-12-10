@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "backend": {
-      "root": "backend",
-      "framework": "fastapi",
-      "entrypoint": "main:app"
-    },
     "frontend": {
       "root": "frontend",
       "framework": "vite"
@@ -14,11 +9,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": { "service": "backend" }
+      "destination": "https://YOUR-HF-USERNAME-vaani-ai-backend.hf.space/api/$1"
     },
     {
       "source": "/files/(.*)",
-      "destination": { "service": "backend" }
+      "destination": "https://YOUR-HF-USERNAME-vaani-ai-backend.hf.space/files/$1"
     },
     {
       "source": "/(.*)",

@@ -36,6 +36,7 @@ During decompression, the latent representation is reconstructed into a Mel spec
 | Backend | FastAPI |
 | Frontend | React, Vite, CSS |
 | Data exchange | REST API |
+| Hosting | Vercel (website), Hugging Face Spaces (Python backend) |
 | Compressed format | Custom `.vai` binary format |
 
 ## 3. System Architecture
@@ -116,6 +117,8 @@ Runtime files (backend):
 | `backend/model_low_rate.py`, `model_3ch.py`, `model_2ch.py`, `model_high_rate.py`, `model_ultra_low.py` | Neural network architectures |
 | `backend/test_final.py` | Automated integration test (needs the backend running) |
 | `frontend/src.jsx`, `frontend/style.css` | React application |
+| `vercel.json` | Vercel configuration: builds the website and forwards `/api` and `/files` to the Hugging Face backend |
+| `hf-space-gradio/` | Ready-to-upload copy of the backend for Hugging Face Spaces (`app.py`, `requirements.txt`, `packages.txt`, models) |
 
 Training files (backend):
 
@@ -180,6 +183,35 @@ Open the local URL displayed by Vite, normally:
 
 **Note:** The documented dependencies reflect the development environment. Installation from scratch on a separate computer has not yet been independently verified.
 
+### Online deployment (Vercel + Hugging Face)
+
+The project can also run online. The website and the Python backend are hosted separately:
+
+| Part | Host | Notes |
+|---|---|---|
+| Website (`frontend`) | Vercel | Configured by `vercel.json` at the repository root |
+| Backend (FastAPI) | Hugging Face Spaces | Uses the files in `hf-space-gradio/` |
+
+The backend is too large for a Vercel function (PyTorch, SpeechBrain and librosa total more than 1 GB, over Vercel's 500 MB Python limit), so Vercel only builds the website. Its `vercel.json` forwards every `/api/...` and `/files/...` request to the Hugging Face Space. The frontend needs no code change because it already calls relative `/api/...` paths.
+
+**Backend on Hugging Face**
+
+1. Create a Space with the **Gradio** SDK (Blank template) and **CPU basic** hardware.
+2. Upload everything inside `hf-space-gradio/`, including the `checkpoints` folder.
+3. Wait until the Space shows **Running**. The first start is slow because it installs PyTorch and downloads the HiFi-GAN vocoder.
+4. Check `https://<username>-<space-name>.hf.space/api/health`.
+
+**Website on Vercel**
+
+1. In `vercel.json`, make sure the two `destination` addresses match your Space address.
+2. Push the repository to GitHub and import it in Vercel.
+
+Notes:
+
+- Free Spaces go to sleep after a period without visitors. The first request after that takes a minute or two.
+- Compressed and reconstructed files are kept in temporary storage on the server, so download them soon after processing.
+- Set the environment variable `VAANI_OUTPUT` to change where the server writes its files.
+
 ## 8. Using the Application
 
 1. Start the Python backend and React frontend.
@@ -243,6 +275,7 @@ These observations are subjective and are not equivalent to formal intelligibili
 - Input processing currently supports recordings between 1 and 30 seconds.
 - The present implementation focuses on speech rather than general-purpose music compression.
 - Model checkpoints and the pretrained neural vocoder are required for reconstruction.
+- On the free hosted version, the first request after a period of inactivity is slow while the backend wakes up.
 - Quality has not been established using large-scale formal listening evaluations.
 
 ## 12. Testing
