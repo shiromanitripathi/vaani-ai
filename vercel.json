@@ -9,11 +9,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://YOUR-HF-USERNAME-vaani-ai-backend.hf.space/api/$1"
+      "destination": "https://basicallyshiro-vaani-ai-backend.hf.space/api/$1"
     },
     {
       "source": "/files/(.*)",
-      "destination": "https://YOUR-HF-USERNAME-vaani-ai-backend.hf.space/files/$1"
+      "destination": "https://basicallyshiro-vaani-ai-backend.hf.space/files/$1"
     },
     {
       "source": "/(.*)",
