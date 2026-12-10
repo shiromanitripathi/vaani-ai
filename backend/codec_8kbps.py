@@ -41,7 +41,8 @@ from audio import (
 from model_3ch import SpeechAutoencoder3Ch
 
 
-PROJECT = Path("E:/VAANI-AI")
+# Project root = the folder above backend/, wherever the project is unzipped.
+PROJECT = Path(__file__).resolve().parent.parent
 
 CHECKPOINT = (
     PROJECT / "backend/checkpoints/model_3ch_full/model.pth"

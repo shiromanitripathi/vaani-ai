@@ -91,10 +91,20 @@ def get_vocoder():
         from speechbrain.inference.vocoders import HIFIGAN
         from speechbrain.utils.fetching import LocalStrategy
 
+        import os
+
         folder = Path(__file__).resolve().parent / "pretrained_models" / "hifigan"
+        source = "speechbrain/tts-hifigan-libritts-16kHz"
+
+        if os.environ.get("VERCEL"):
+            # Vercel's code folder is read-only: keep the vocoder in /tmp.
+            # Use the bundled copy if it was deployed, else download it.
+            if (folder / "generator.ckpt").is_file():
+                source = str(folder)
+            folder = Path("/tmp/vaani-pretrained/hifigan")
 
         _vocoder = HIFIGAN.from_hparams(
-            source="speechbrain/tts-hifigan-libritts-16kHz",
+            source=source,
             savedir=str(folder),
             run_opts={"device": "cpu"},
             local_strategy=LocalStrategy.COPY

@@ -66,10 +66,17 @@ BASE = Path(
     )
 )
 
+# On Vercel the code folder is read-only; only /tmp can be written.
+DEFAULT_OUTPUT = (
+    Path("/tmp/vaani-outputs/api")
+    if os.environ.get("VERCEL")
+    else BASE / "outputs/api"
+)
+
 OUTPUT = Path(
     os.environ.get(
         "VAANI_OUTPUT",
-        BASE / "outputs/api"
+        DEFAULT_OUTPUT
     )
 )
 
@@ -238,7 +245,7 @@ def analytics():
     models = []
 
     for folder, label in MODEL_FOLDERS:
-        history_file = BASE / "backend" / "checkpoints" / folder / "history.csv"
+        history_file = Path(__file__).resolve().parent / "checkpoints" / folder / "history.csv"
         epochs, train, val = [], [], []
 
         if history_file.exists():

@@ -21,6 +21,8 @@ dist/
 *.pth
 *.pt
 *.ckpt
+# The small trained codec models are needed by the deployed app
+!backend/checkpoints/**/model.pth
 
 # Downloaded pretrained models
 backend/pretrained_models/
