@@ -1,0 +1,33 @@
+# Used by Vercel to install the backend. Local setup still uses requirements.txt.
+# Only the packages the running app needs (no training/dataset tools), to keep it small.
+[project]
+name = "vaani-ai-backend"
+version = "1.0.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "torch==2.15.0",
+    "torchaudio==2.11.1",
+    "numpy==2.5.5",
+    "librosa==1.0.1",
+    "soundfile==0.14.0",
+    "scipy==1.18.1",
+    "speechbrain==1.1.2",
+    "HyperPyYAML==1.2.3",
+    "fastapi==0.163.1",
+    "uvicorn==0.54.0",
+    "python-multipart==0.0.34",
+]
+
+[tool.vercel]
+entrypoint = "main:app"
+
+# Get torch and torchaudio from the CPU-only PyTorch index (much smaller).
+# Everything else, including numpy, still comes from PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }

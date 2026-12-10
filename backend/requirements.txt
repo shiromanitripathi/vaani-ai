@@ -1,9 +1,6 @@
 
 # Vaani AI - Python Dependencies
 
-# CPU-only PyTorch (much smaller; no GPU on Vercel)
---extra-index-url https://download.pytorch.org/whl/cpu
-
 # Neural networks
 torch==2.15.0
 torchaudio==2.11.1
